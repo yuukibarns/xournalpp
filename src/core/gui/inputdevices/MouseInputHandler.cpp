@@ -175,8 +175,6 @@ auto MouseInputHandler::changeTool(InputEvent const& event) -> bool {
             toolChanged = InputUtils::applyButton(toolHandler, settings, Button::BUTTON_MOUSE_4);
         } else if (modifier5) {
             toolChanged = InputUtils::applyButton(toolHandler, settings, Button::BUTTON_MOUSE_5);
-        } else {
-            toolChanged = InputUtils::applyButton(toolHandler, settings, Button::BUTTON_MOUSE_LEFT);
         }
     } else {
         toolChanged = toolHandler->pointActiveToolToToolbarTool();

@@ -195,8 +195,6 @@ auto StylusInputHandler::changeTool(InputEvent const& event) -> bool {
         toolChanged = InputUtils::applyButton(toolHandler, settings, Button::BUTTON_STYLUS_TWO);
     else if (event.deviceClass == INPUT_DEVICE_ERASER)
         toolChanged = InputUtils::applyButton(toolHandler, settings, Button::BUTTON_ERASER);
-    else
-        toolChanged = toolHandler->pointActiveToolToToolbarTool();
 
     if (toolChanged) {
         ToolType toolType = toolHandler->getToolType();

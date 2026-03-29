@@ -275,16 +275,11 @@ void XournalppCursor::updateCursor() {
             }
         } else if (type == TOOL_PEN || type == TOOL_HIGHLIGHTER || type == TOOL_LASER_POINTER_PEN ||
                    type == TOOL_LASER_POINTER_HIGHLIGHTER) {
-            if (this->inputDevice == INPUT_DEVICE_MOUSE && !this->mouseDown) {
-                // mouse and not pressed
-                setCursor(CRSR_ARROW);
-            } else {
-                if (type == TOOL_PEN || type == TOOL_LASER_POINTER_PEN) {
-                    cursor = getPenCursor();
-                } else  // must be:  if (type == TOOL_HIGHLIGHTER || type == TOOL_LASER_POINTER_HIGHLIGHTER)
-                {
-                    cursor = getHighlighterCursor();
-                }
+            if (type == TOOL_PEN || type == TOOL_LASER_POINTER_PEN) {
+                cursor = getPenCursor();
+            } else  // must be:  if (type == TOOL_HIGHLIGHTER || type == TOOL_LASER_POINTER_HIGHLIGHTER)
+            {
+                cursor = getHighlighterCursor();
             }
         } else if (type == TOOL_ERASER) {
             EraserVisibility visibility = control->getSettings()->getEraserVisibility();
